@@ -60,7 +60,8 @@ python3 -m venv venv
 source venv/bin/activate
 
 # Install the required packages
-pip install -r requirements.txt
+pip install -r requirements-langchain.txt
+pip install -r requirements-mcp.txt
 ```
 
 ### 3. Configure Environment Variables (Optional)
@@ -158,6 +159,6 @@ print(get_emails("to:me in:inbox", count=5, page=1, full_body=False))
 - `gmail.py`: Contains the core logic for authenticating with the Google API, fetching emails, and sending/drafting emails.
 - `models.py`: Defines the LangChain LLM model configurations (Gemini, Ollama).
 - `mcp_gmail.py`: An alternative entry point that runs a `FastMCP` server to expose the email search function as a tool.
-- `requirements.txt`: A list of Python packages required for the project.
+- `requirements-{langchain,mcp}.txt`: A list of Python packages required for the project.
 - `token.json`: (Generated on first run) Stores your OAuth access token. **Do not commit this file to version control.**
 - `credentials.json`: (You provide this) Your Google Cloud OAuth client credentials. **Keep this file secure and do not commit it.**
